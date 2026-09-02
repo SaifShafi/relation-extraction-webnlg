@@ -1,7 +1,7 @@
 # Relation Extraction on WebNLG
 
-Two approaches to classifying the relation between an entity pair in a sentence — a
-feature-engineered SVM over dependency paths, and a BERT encoder using entity markers —
+Two approaches to classifying the relation between an entity pair in a sentence: a
+feature-engineered SVM over dependency paths, and a BERT encoder using entity markers,
 built to be compared on equal terms.
 
 > **No results are reported here.** The models are implemented and the harness runs, but
@@ -50,7 +50,7 @@ The dependency path is the hypothesis under test, so it is weighted above the le
 channels rather than drowned by them.
 
 **On kernels.** The kernel changes the shape of the decision boundary. It does not decide
-which *kind* of relation is detected — there is no sense in which an RBF kernel is the
+which *kind* of relation is detected; there is no sense in which an RBF kernel is the
 "temporal" one. Linear is the default because the feature space is high-dimensional and
 sparse, which is where linear SVMs are hard to beat and much cheaper to fit. `--kernel
 rbf` and `--kernel poly` are available to test that claim rather than trust it.
@@ -63,7 +63,7 @@ The sentence is kept whole and the arguments are wrapped in learned marker token
 [E1] Aarhus Airport [/E1] serves the city of [E2] Aarhus [/E2].
 ```
 
-Classification reads the `[E1]` and `[E2]` hidden states rather than `[CLS]` — the
+Classification reads the `[E1]` and `[E2]` hidden states rather than `[CLS]`, the
 entity-marker scheme from Soares et al. (2019), *Matching the Blanks*.
 
 It matters on WebNLG because sentences routinely mention more than two entities. Handed
@@ -84,7 +84,7 @@ Both models:
 
 That last point is the one that is easy to get wrong. Two models scored by two
 nearly-identical functions produce two numbers that look comparable and are not. With one
-scoring function, either both are right or both are wrong — and the difference between
+scoring function, either both are right or both are wrong, and the difference between
 them stays meaningful either way.
 
 **Macro and weighted F1 are both reported.** WebNLG relations are heavily imbalanced, so
@@ -108,7 +108,7 @@ relex --data path/to/webnlg.json bert --epochs 4          # transformer only
 relex --data path/to/webnlg.json compare                  # both, one split, side by side
 ```
 
-Useful flags: `--min-count` (drop relations too rare to score meaningfully — with three
+Useful flags: `--min-count` (drop relations too rare to score meaningfully; with three
 examples, one lands in test and its F1 is a coin flip), `--seed`, `--train-frac`,
 `--kernel`, `--model-name`.
 
@@ -128,8 +128,8 @@ tests/
 
 `data.py`, `evaluate.py` and `mark_entities` depend on nothing outside the standard
 library, so the full test suite runs without spaCy, torch or scikit-learn installed. The
-logic most likely to be quietly wrong — span alignment, marker insertion offsets, the F1
-arithmetic — is also the cheapest to test.
+logic most likely to be quietly wrong (span alignment, marker insertion offsets, the F1
+arithmetic) is also the cheapest to test.
 
 ```bash
 pytest        # 15 passed
@@ -145,4 +145,4 @@ Training the transformer wants a GPU. The SVM baseline runs on a laptop.
 
 ## Licence
 
-MIT — see [LICENSE](LICENSE).
+MIT, see [LICENSE](LICENSE).
